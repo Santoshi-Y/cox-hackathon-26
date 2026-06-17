@@ -1,0 +1,18 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "canopy-web",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "cox-hackathon-app", "run", "dev"],
+      "port": 3000,
+      "autoPort": true
+    },
+    {
+      "name": "canopy-prod",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "cox-hackathon-app", "run", "start"],
+      "port": 3000
+    }
+  ]
+}

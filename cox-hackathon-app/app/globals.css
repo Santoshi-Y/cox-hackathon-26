@@ -1,0 +1,151 @@
+@import "tailwindcss";
+@import "./tw-animate.css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ───────────────────────────────────────────────
+   GreenTop palette — light cream / brown with green accents.
+   Generates bg-greentop-*, text-greentop-*, border-greentop-*
+   ─────────────────────────────────────────────── */
+@theme {
+  --color-greentop-bg:        #f6f1e3;  /* warm cream page background */
+  --color-greentop-surface:   #fffdf7;  /* near-white warm card surface */
+  --color-greentop-border:    #e7dcc4;  /* soft tan border */
+  --color-greentop-green:     #16a34a;  /* button + accent green (white text on top) */
+  --color-greentop-green-dim: #15803d;  /* deeper green for hovers */
+  --color-greentop-amber:     #c2810b;  /* warm amber, readable on cream */
+  --color-greentop-red:       #c2410c;  /* warm terracotta red */
+  --color-greentop-text:      #3a3325;  /* warm dark brown text */
+  --color-greentop-muted:     #8a7c63;  /* muted taupe */
+}
+
+/* shadcn semantic tokens → mapped to runtime CSS vars below */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* GreenTop is light by default — semantic tokens use the cream/brown palette */
+:root {
+  --background: #f6f1e3;
+  --foreground: #3a3325;
+  --card: #fffdf7;
+  --card-foreground: #3a3325;
+  --popover: #fffdf7;
+  --popover-foreground: #3a3325;
+  --primary: #16a34a;
+  --primary-foreground: #ffffff;
+  --secondary: #efe7d3;
+  --secondary-foreground: #3a3325;
+  --muted: #efe7d3;
+  --muted-foreground: #8a7c63;
+  --accent: #15803d;
+  --accent-foreground: #ffffff;
+  --destructive: #c2410c;
+  --border: #e7dcc4;
+  --input: #e7dcc4;
+  --ring: #16a34a;
+  --chart-1: #16a34a;
+  --chart-2: #15803d;
+  --chart-3: #c2810b;
+  --chart-4: #4ade80;
+  --chart-5: #a3b18a;
+  --radius: 0.625rem;
+  --sidebar: #fffdf7;
+  --sidebar-foreground: #3a3325;
+  --sidebar-primary: #16a34a;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #efe7d3;
+  --sidebar-accent-foreground: #3a3325;
+  --sidebar-border: #e7dcc4;
+  --sidebar-ring: #16a34a;
+}
+
+/* keep .dark identical so the `dark:` variant never inverts the light theme */
+.dark {
+  --background: #f6f1e3;
+  --foreground: #3a3325;
+  --card: #fffdf7;
+  --card-foreground: #3a3325;
+  --popover: #fffdf7;
+  --popover-foreground: #3a3325;
+  --primary: #16a34a;
+  --primary-foreground: #ffffff;
+  --secondary: #efe7d3;
+  --secondary-foreground: #3a3325;
+  --muted: #efe7d3;
+  --muted-foreground: #8a7c63;
+  --accent: #15803d;
+  --accent-foreground: #ffffff;
+  --destructive: #c2410c;
+  --border: #e7dcc4;
+  --input: #e7dcc4;
+  --ring: #16a34a;
+  --chart-1: #16a34a;
+  --chart-2: #15803d;
+  --chart-3: #c2810b;
+  --chart-4: #4ade80;
+  --chart-5: #a3b18a;
+  --sidebar: #fffdf7;
+  --sidebar-foreground: #3a3325;
+  --sidebar-primary: #16a34a;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #efe7d3;
+  --sidebar-accent-foreground: #3a3325;
+  --sidebar-border: #e7dcc4;
+  --sidebar-ring: #16a34a;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body {
+    background-color: var(--color-greentop-bg);
+    color: var(--color-greentop-text);
+  }
+  html {
+    @apply font-sans;
+  }
+}
